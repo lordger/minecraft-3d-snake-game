@@ -1,47 +1,48 @@
-# 🎮 我的世界3D贪吃蛇游戏
+# 🎮 Minecraft 3D Snake Game
 
-一个基于Three.js开发的我的世界风格3D贪吃蛇游戏，具有完整的音效系统和华丽的视觉效果。
+A Minecraft-style 3D snake game developed with Three.js, featuring complete audio systems and stunning visual effects.
 
-## ✨ 游戏特色
+## ✨ Game Features
 
-### 🎨 视觉设计
-- **我的世界风格**: 采用像素化方块设计，营造经典Minecraft视觉效果
-- **3D渲染**: 使用Three.js实现真实的3D游戏世界
-- **动态光影**: 包含阴影效果和动态光照系统
-- **装饰环境**: 随机生成的树木和地形装饰
+### 🎨 Visual Design
+- **Minecraft Style**: Pixelated block design creating classic Minecraft visual effects
+- **3D Rendering**: Real 3D game world using Three.js
+- **Dynamic Lighting**: Shadow effects and dynamic lighting system
+- **Decorative Environment**: Randomly generated trees and terrain decorations
 
-### 🎵 音效系统
-- **移动音效**: 蛇移动时的音效反馈
-- **进食音效**: 吃到食物时的音效序列
-- **升级音效**: 等级提升时的音效序列
-- **游戏结束**: 失败时的音效序列
-- **音量控制**: 可调节的音量滑块
-- **音效开关**: 一键开启/关闭音效
+### 🎵 Audio System
+- **Movement Sound**: Audio feedback when snake moves
+- **Eating Sound**: Sound sequence when eating food
+- **Level Up Sound**: Sound sequence when leveling up
+- **Game Over**: Sound sequence on failure
+- **Volume Control**: Adjustable volume slider
+- **Audio Toggle**: One-click sound on/off
 
-### 🎯 游戏机制
-- **3D移动**: 蛇可以在3D空间中移动
-- **碰撞检测**: 精确的边界和自身碰撞检测
-- **等级系统**: 每吃5个食物升一级
-- **难度递增**: 随着等级提升，游戏速度加快
-- **分数系统**: 实时显示分数、长度和等级
+### 🎯 Game Mechanics
+- **3D Movement**: Snake can move in 3D space
+- **Collision Detection**: Precise boundary and self-collision detection
+- **Level System**: Level up every 5 foods eaten
+- **Difficulty Scaling**: Game speed increases with levels
+- **Score System**: Real-time display of score, length, and level
 
-## 🕹️ 操作说明
+## 🕹️ Controls
 
-### 基本控制
-- **WASD** 或 **方向键**: 控制蛇的移动方向
-- **空格键**: 暂停/继续游戏
-- **R键**: 重新开始游戏
+### Basic Controls
+- **WASD** or **Arrow Keys**: Control snake movement direction
+- **Space**: Pause/resume game
+- **R**: Restart game
+- **U**: Shoot bullets
 
-### 音频控制
-- **音效按钮**: 点击切换音效开启/关闭
-- **音量滑块**: 拖动调节音量大小（0-100%）
+### Audio Controls
+- **Audio Button**: Click to toggle sound on/off
+- **Volume Slider**: Drag to adjust volume (0-100%)
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-1. **在线游玩**: 直接在浏览器中打开 `index.html` 文件
-2. **本地服务器**: 使用本地服务器运行以获得最佳体验
+1. **Play Online**: Open `index.html` directly in browser
+2. **Local Server**: Use local server for best experience
 
-### 本地服务器启动方式
+### Local Server Options
 
 ```bash
 # Python 3
@@ -50,84 +51,92 @@ python -m http.server 8000
 # Python 2
 python -m SimpleHTTPServer 8000
 
-# Node.js (需要安装 http-server)
+# Node.js (requires http-server)
 npx http-server
 
 # PHP
 php -S localhost:8000
 ```
 
-然后在浏览器中访问 `http://localhost:8000`
+Then visit `http://localhost:8000`
 
-## 📁 文件结构
+## 📁 File Structure
 
 ```
-minecraft-snake-3d/
-├── index.html          # 主HTML文件
-├── game.js            # 主游戏逻辑
-├── audio.js           # 音效管理系统
-├── README.md          # 游戏说明文档
-└── assets/            # 资源文件夹（可选）
+minecraft-3d-snake-game/
+├── index.html          # Main HTML file
+├── game.js            # Core game logic
+├── audio.js           # Audio management system
+├── README.md          # Documentation
+└── assets/            # Assets folder (optional)
 ```
 
-## 🛠️ 技术栈
+## 🛠️ Technology Stack
 
-- **Three.js**: 3D图形渲染引擎
-- **Web Audio API**: 音效系统
-- **HTML5 Canvas**: 游戏画布
-- **CSS3**: 用户界面样式
-- **原生JavaScript**: 游戏逻辑
+- **Three.js**: 3D graphics rendering engine
+- **Web Audio API**: Sound effects system
+- **HTML5 Canvas**: Game canvas
+- **CSS3**: User interface styling
+- **Vanilla JavaScript**: Game logic
 
-## 🎮 游戏玩法
+## 📊 Current Configuration
 
-1. **开始游戏**: 页面加载后自动开始游戏
-2. **控制蛇移动**: 使用WASD或方向键控制绿色方块蛇的移动
-3. **吃食物**: 移动蛇去接触橙色旋转的方块食物
-4. **避免碰撞**: 不要撞到墙壁或自己的身体
-5. **升级**: 每吃5个食物会升级，游戏速度会加快
-6. **获得高分**: 尽量让蛇变得更长，获得更高分数
+- **World Size**: 50x50 blocks
+- **Camera Angle**: Top-down view (0, 35, 60)
+- **Field of View**: 50° natural perspective
+- **Fog Effect**: Disabled (clear vision)
+- **Lighting**: Optimized low-intensity lighting
 
-## ⚙️ 游戏配置
+## 🎮 Gameplay
 
-在游戏代码中可以调整以下参数：
+1. **Start Game**: Game starts automatically when page loads
+2. **Control Snake**: Use WASD or arrow keys to control the green block snake
+3. **Eat Food**: Move snake to touch orange rotating cube food
+4. **Avoid Collisions**: Don't hit walls or snake body
+5. **Level Up**: Every 5 foods eaten increases level and speed
+6. **High Score**: Make snake longer for higher scores
+
+## ⚙️ Game Configuration
+
+Adjustable parameters in game code:
 
 ```javascript
-// 世界大小
-this.worldSize = { x: 20, y: 15, z: 20 };
+// World size
+this.worldSize = { x: 50, y: 15, z: 50 };
 
-// 初始游戏速度
+// Initial game speed
 this.gameSpeed = 200;
 
-// 最小游戏速度
+// Minimum game speed
 this.gameSpeed = Math.max(100, this.gameSpeed - 20);
 
-// 分数计算
-this.score += 10; // 每吃一个食物得10分
+// Scoring
+this.score += 10; // 10 points per food
 ```
 
-## 🌟 未来计划
+## 🌟 Future Plans
 
-- [ ] 添加更多游戏模式（时间模式、生存模式等）
-- [ ] 增加道具系统（加速、减速、穿墙等）
-- [ ] 多人游戏支持
-- [ ] 更丰富的地形和障碍物
-- [ ] 自定义皮肤和材质
-- [ ] 排行榜系统
+- [ ] Additional game modes (time mode, survival mode, etc.)
+- [ ] Power-up system (speed boost, slow down, wall pass, etc.)
+- [ ] Multiplayer support
+- [ ] Richer terrain and obstacles
+- [ ] Custom skins and textures
+- [ ] Leaderboard system
 
-## 🤝 贡献
+## 🤝 Contributing
 
-欢迎提交Issue和Pull Request来改进这个游戏！
+Issues and Pull Requests are welcome to improve this game!
 
-## 📄 许可证
+## 📄 License
 
-MIT License - 详见LICENSE文件
+MIT License - see LICENSE file for details
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-- Three.js 团队提供的优秀3D渲染引擎
-- Minecraft 游戏给予的视觉设计灵感
-- 开源社区的各种资源和工具
+- Three.js team for excellent 3D rendering engine
+- Minecraft game for visual design inspiration
+- Open source community for various resources and tools
 
 ---
 
-**享受游戏！🎉**
+**Enjoy the game!🎉**
