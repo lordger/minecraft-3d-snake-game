@@ -188,7 +188,8 @@ class MinecraftSnake3D {
                 }),
                 border: new THREE.MeshLambertMaterial({
                     color: 0x696969,
-                    transparent: false
+                    transparent: true,
+                    opacity: 0.1 // 接近透明，只有10%不透明度
                 }),
                 bullet: new THREE.MeshPhongMaterial({
                     color: 0x00FFFF,
@@ -323,11 +324,10 @@ class MinecraftSnake3D {
     }
 
     createBoundaries() {
-        const wallMaterial = this.materials.stone;
         const wallHeight = 4; // 增加墙高度
         const wallThickness = 0.3;
 
-        // 创建四面墙 - 使用更精确的位置计算
+        // 创建四面墙 - 使用接近透明的材质
         const walls = [
             { x: 0, z: this.worldSize.z / 2, width: this.worldSize.x, height: wallHeight, depth: wallThickness },
             { x: 0, z: -this.worldSize.z / 2, width: this.worldSize.x, height: wallHeight, depth: wallThickness },
@@ -337,9 +337,9 @@ class MinecraftSnake3D {
 
         walls.forEach((wall, index) => {
             const geometry = new THREE.BoxGeometry(wall.width, wall.height, wall.depth);
-            const mesh = new THREE.Mesh(geometry, wallMaterial);
+            const mesh = new THREE.Mesh(geometry, this.materials.border); // 使用接近透明的边界材质
             mesh.position.set(wall.x, wall.height / 2 - 0.5, wall.z);
-            mesh.castShadow = true;
+            mesh.castShadow = false; // 透明物体不投射阴影，避免视觉干扰
             mesh.receiveShadow = true;
 
             // 添加一些随机变化让墙看起来更有趣
